@@ -10,6 +10,7 @@ import static org.mockito.Mockito.when;
 import com.serverhub.common.error.ErrorCode;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockFilterChain;
@@ -53,6 +54,7 @@ class JsonLoginAuthenticationFilterTest {
   }
 
   @Test
+  @DisplayName("JSON の認証情報を読み取り、AuthenticationManager に認証を委ねる")
   void validCredentialsAreDelegatedToAuthenticationManager() throws Exception {
     Authentication authenticated = mock(Authentication.class);
     when(authenticationManager.authenticate(any())).thenReturn(authenticated);
@@ -75,6 +77,7 @@ class JsonLoginAuthenticationFilterTest {
   }
 
   @Test
+  @DisplayName("パスワード未入力なら認証処理を呼ばずに 400 を返す")
   void missingPasswordShortCircuitsWith400WithoutCallingAuthenticationManager() throws Exception {
     MockHttpServletRequest request = loginRequest("{\"email\":\"admin@serverhub.local\"}");
     MockHttpServletResponse response = new MockHttpServletResponse();
@@ -88,6 +91,7 @@ class JsonLoginAuthenticationFilterTest {
   }
 
   @Test
+  @DisplayName("JSON が壊れていれば認証処理を呼ばずに 400 を返す")
   void malformedJsonShortCircuitsWith400() throws Exception {
     MockHttpServletRequest request = loginRequest("not-json");
     MockHttpServletResponse response = new MockHttpServletResponse();
@@ -100,6 +104,7 @@ class JsonLoginAuthenticationFilterTest {
   }
 
   @Test
+  @DisplayName("認証失敗は失敗ハンドラに処理を委ねる")
   void badCredentialsIsDelegatedToFailureHandler() throws Exception {
     when(authenticationManager.authenticate(any())).thenThrow(new BadCredentialsException("bad"));
 

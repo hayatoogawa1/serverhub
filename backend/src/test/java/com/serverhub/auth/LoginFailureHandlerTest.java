@@ -6,6 +6,7 @@ import static org.mockito.Mockito.when;
 
 import com.serverhub.common.error.ErrorCode;
 import jakarta.servlet.http.HttpServletRequest;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.security.authentication.BadCredentialsException;
@@ -17,6 +18,7 @@ class LoginFailureHandlerTest {
   private final LoginFailureHandler handler = new LoginFailureHandler(objectMapper);
 
   @Test
+  @DisplayName("ログイン失敗時は理由を区別しない汎用の 401 エラーを返す")
   void writesGenericBadCredentialsError() throws Exception {
     HttpServletRequest request = mock(HttpServletRequest.class);
     when(request.getRemoteAddr()).thenReturn("127.0.0.1");

@@ -4,11 +4,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.serverhub.user.User;
 import java.time.LocalDateTime;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 class UserResponseTest {
 
   @Test
+  @DisplayName("ログインユーザーの id・メールアドレス・表示名をレスポンスに変換する")
   void mapsPrincipalFields() {
     User user =
         new User(

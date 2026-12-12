@@ -1,5 +1,6 @@
 package com.serverhub;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
@@ -21,6 +22,7 @@ class ServerHubApplicationTests {
   static final PostgreSQLContainer POSTGRES = new PostgreSQLContainer("postgres:16-alpine");
 
   @Test
+  @DisplayName("アプリケーションコンテキストが実 DB に対して起動できる")
   void contextLoads() {
     // コンテキストが起動すれば成功。
   }

@@ -13,6 +13,7 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.slf4j.MDC;
 
@@ -21,6 +22,7 @@ class RequestLoggingFilterTest {
   private final RequestLoggingFilter filter = new RequestLoggingFilter();
 
   @Test
+  @DisplayName("traceId をレスポンスヘッダに設定し、処理後に MDC をクリアする")
   void setsTraceIdHeaderAndClearsMdcAfterChain() throws Exception {
     HttpServletRequest request = mock(HttpServletRequest.class);
     HttpServletResponse response = mock(HttpServletResponse.class);
@@ -37,6 +39,7 @@ class RequestLoggingFilterTest {
   }
 
   @Test
+  @DisplayName("後続処理で例外が起きても MDC をクリアする")
   void clearsMdcEvenWhenChainThrows() throws Exception {
     HttpServletRequest request = mock(HttpServletRequest.class);
     HttpServletResponse response = mock(HttpServletResponse.class);

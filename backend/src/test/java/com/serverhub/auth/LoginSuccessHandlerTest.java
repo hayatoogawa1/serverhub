@@ -7,6 +7,7 @@ import static org.mockito.Mockito.when;
 import com.serverhub.user.User;
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.LocalDateTime;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -18,6 +19,7 @@ class LoginSuccessHandlerTest {
   private final LoginSuccessHandler handler = new LoginSuccessHandler(objectMapper);
 
   @Test
+  @DisplayName("ログイン成功時にユーザー情報を JSON で返す")
   void writesUserResponseAsJson() throws Exception {
     User user =
         new User(

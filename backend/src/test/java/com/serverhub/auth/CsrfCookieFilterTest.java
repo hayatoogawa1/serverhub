@@ -4,6 +4,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 
 import jakarta.servlet.FilterChain;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
@@ -14,6 +15,7 @@ class CsrfCookieFilterTest {
   private final CsrfCookieFilter filter = new CsrfCookieFilter();
 
   @Test
+  @DisplayName("CSRF トークンがあるとき、トークンを読み出して確定させてから次のフィルタへ進む")
   void materializesTokenWhenPresent() throws Exception {
     CsrfToken csrfToken = mock(CsrfToken.class);
     MockHttpServletRequest request = new MockHttpServletRequest();
@@ -28,6 +30,7 @@ class CsrfCookieFilterTest {
   }
 
   @Test
+  @DisplayName("CSRF トークンがないときは何もせず次のフィルタへ進む")
   void doesNothingWhenTokenAbsent() throws Exception {
     MockHttpServletRequest request = new MockHttpServletRequest();
     MockHttpServletResponse response = new MockHttpServletResponse();

@@ -12,6 +12,7 @@ import com.serverhub.common.error.ErrorCode;
 import jakarta.servlet.http.Cookie;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -96,6 +97,7 @@ class ServerApiIntegrationTest {
   }
 
   @Test
+  @DisplayName("登録したサーバーを取得すると、enum 値とタグが登録時のまま返る")
   void createThenGet_roundTripsEnumsAndTags() throws Exception {
     String host = "web-" + UUID.randomUUID();
     long id = createServer(createServerBody(host, "production", "web", "customer-x"));
@@ -113,6 +115,7 @@ class ServerApiIntegrationTest {
   }
 
   @Test
+  @DisplayName("有効なサーバーとホスト名が重複する登録は 409（DUPLICATE_HOSTNAME）")
   void createWithDuplicateActiveHostname_returns409() throws Exception {
     String host = "dup-" + UUID.randomUUID();
     createServer(createServerBody(host, "staging"));
@@ -127,6 +130,7 @@ class ServerApiIntegrationTest {
   }
 
   @Test
+  @DisplayName("一覧: 複数タグは AND 条件で絞り込み、ページング形式で返す")
   void list_filtersByTagAnd_andHonorsPagingShape() throws Exception {
     String tagA = "t" + UUID.randomUUID().toString().substring(0, 8);
     String tagB = "t" + UUID.randomUUID().toString().substring(0, 8);
@@ -142,6 +146,7 @@ class ServerApiIntegrationTest {
   }
 
   @Test
+  @DisplayName("一覧: 存在しないタグで絞り込むと 0 件")
   void list_withUnknownTag_returnsEmpty() throws Exception {
     mockMvc
         .perform(authed(get("/api/v1/servers").param("tags", "no-such-tag-" + UUID.randomUUID())))
@@ -151,6 +156,7 @@ class ServerApiIntegrationTest {
   }
 
   @Test
+  @DisplayName("更新: version が古いと 409（楽観ロック競合）")
   void update_withStaleVersion_returns409() throws Exception {
     long id = createServer(createServerBody("stale-" + UUID.randomUUID(), "development"));
     String updateBody =
@@ -170,6 +176,7 @@ class ServerApiIntegrationTest {
   }
 
   @Test
+  @DisplayName("更新: タグが置き換わり、version が 1 増える")
   void update_replacesTagsAndBumpsVersion() throws Exception {
     String host = "upd-" + UUID.randomUUID();
     long id = createServer(createServerBody(host, "staging", "old1", "old2"));
@@ -191,6 +198,7 @@ class ServerApiIntegrationTest {
   }
 
   @Test
+  @DisplayName("削除: 論理削除後は取得も再削除も 404")
   void delete_softDeletes_thenGetIs404() throws Exception {
     long id = createServer(createServerBody("del-" + UUID.randomUUID(), "production"));
 
@@ -200,6 +208,7 @@ class ServerApiIntegrationTest {
   }
 
   @Test
+  @DisplayName("存在しない ID の取得は 404（RESOURCE_NOT_FOUND）")
   void get_unknownId_returns404() throws Exception {
     mockMvc
         .perform(authed(get("/api/v1/servers/999999")))
@@ -208,6 +217,7 @@ class ServerApiIntegrationTest {
   }
 
   @Test
+  @DisplayName("一覧: 未定義のソートキーは 400（VALIDATION_ERROR）")
   void list_withUndefinedSortKey_returns400() throws Exception {
     mockMvc
         .perform(authed(get("/api/v1/servers").param("sort", "bogus")))
@@ -216,11 +226,13 @@ class ServerApiIntegrationTest {
   }
 
   @Test
+  @DisplayName("未ログインでサーバー一覧を呼ぶと 401")
   void servers_withoutAuthentication_returns401() throws Exception {
     mockMvc.perform(get("/api/v1/servers")).andExpect(status().isUnauthorized());
   }
 
   @Test
+  @DisplayName("タグ候補 API が前方一致するタグを返す")
   void tagSuggest_returnsPrefixMatches() throws Exception {
     createServer(createServerBody("sug-" + UUID.randomUUID(), "production", "suggestme-alpha"));
 

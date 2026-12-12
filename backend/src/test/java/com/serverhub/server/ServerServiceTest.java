@@ -16,6 +16,7 @@ import com.serverhub.common.page.SortDirection;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -69,6 +70,7 @@ class ServerServiceTest {
   }
 
   @Test
+  @DisplayName("サーバー登録: サーバーを保存し、タグ名を正規化して登録・紐付けする")
   void create_persistsServer_normalizesAndUpsertsTags() {
     when(serverDao.selectIdByActiveHostname("web-01")).thenReturn(Optional.empty());
     Server inserted = sampleServer(1L, "web-01");
@@ -90,6 +92,7 @@ class ServerServiceTest {
   }
 
   @Test
+  @DisplayName("サーバー登録: ホスト名が重複していれば例外となり、INSERT しない")
   void create_rejectsDuplicateHostname_withoutInsert() {
     when(serverDao.selectIdByActiveHostname("dup")).thenReturn(Optional.of(99L));
 
@@ -100,6 +103,7 @@ class ServerServiceTest {
   }
 
   @Test
+  @DisplayName("一覧: 指定タグに存在しないものが含まれれば、検索せず空を返す")
   void list_returnsEmptyImmediately_whenAnyRequestedTagNameDoesNotExist() {
     when(tagDao.selectByNames(List.of("web", "ghost")))
         .thenReturn(List.of(new Tag(10L, "web", null)));
@@ -121,6 +125,7 @@ class ServerServiceTest {
   }
 
   @Test
+  @DisplayName("一覧: サーバーごとにタグをまとめてレスポンスに変換する")
   void list_mapsServersAndGroupsTags() {
     Server s1 = sampleServer(1L, "web-01");
     when(serverDao.selectList(any(), any(), any(), any())).thenReturn(List.of(s1));
@@ -143,6 +148,7 @@ class ServerServiceTest {
   }
 
   @Test
+  @DisplayName("詳細: サーバーが存在しなければ ResourceNotFoundException")
   void get_throwsNotFound_whenMissing() {
     when(serverDao.selectActiveById(404L)).thenReturn(Optional.empty());
 
@@ -150,6 +156,7 @@ class ServerServiceTest {
   }
 
   @Test
+  @DisplayName("更新: 他のサーバーが使っているホスト名には変更できない")
   void update_rejectsHostnameOwnedByAnotherServer() {
     when(serverDao.selectActiveById(1L)).thenReturn(Optional.of(sampleServer(1L, "web-01")));
     when(serverDao.selectIdByActiveHostname("taken")).thenReturn(Optional.of(2L));
@@ -175,6 +182,7 @@ class ServerServiceTest {
   }
 
   @Test
+  @DisplayName("削除: 対象が存在しない（更新 0 件）なら ResourceNotFoundException")
   void delete_throwsNotFound_whenNothingUpdated() {
     when(serverDao.updateDeletedAt(eq(5L), any())).thenReturn(0);
 
@@ -183,6 +191,7 @@ class ServerServiceTest {
   }
 
   @Test
+  @DisplayName("削除: 論理削除したとき、タグの紐付けも物理削除する")
   void delete_alsoRemovesServerTags_whenSoftDeleted() {
     when(serverDao.updateDeletedAt(eq(5L), any())).thenReturn(1);
 

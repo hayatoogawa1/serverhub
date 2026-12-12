@@ -3,6 +3,7 @@ package com.serverhub.config;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.time.LocalDate;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 import tools.jackson.databind.ObjectMapper;
@@ -17,6 +18,7 @@ class JacksonConfigTest {
       new ApplicationContextRunner().withUserConfiguration(JacksonConfig.class);
 
   @Test
+  @DisplayName("ObjectMapper の Bean が 1 つだけ登録され、LocalDate を ISO 8601（yyyy-MM-dd）で出力する")
   void registersSingleObjectMapperBeanWithJavaTimeModule() {
     contextRunner.run(
         context -> {

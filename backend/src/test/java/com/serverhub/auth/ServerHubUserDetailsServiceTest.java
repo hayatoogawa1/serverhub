@@ -9,6 +9,7 @@ import com.serverhub.user.User;
 import com.serverhub.user.UserDao;
 import java.time.LocalDateTime;
 import java.util.Optional;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -19,6 +20,7 @@ class ServerHubUserDetailsServiceTest {
   private final ServerHubUserDetailsService service = new ServerHubUserDetailsService(userDao);
 
   @Test
+  @DisplayName("存在するユーザーをメールアドレスで読み込み、ROLE_USER 権限付きの認証情報を返す")
   void loadsExistingUserAsPrincipal() {
     User user =
         new User(
@@ -34,6 +36,7 @@ class ServerHubUserDetailsServiceTest {
   }
 
   @Test
+  @DisplayName("ユーザーが存在しなければ UsernameNotFoundException")
   void throwsWhenUserNotFound() {
     when(userDao.selectByEmail("missing@serverhub.local")).thenReturn(Optional.empty());
 

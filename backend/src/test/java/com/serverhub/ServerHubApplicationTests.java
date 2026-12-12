@@ -3,10 +3,7 @@ package com.serverhub;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
-import org.testcontainers.junit.jupiter.Container;
-import org.testcontainers.junit.jupiter.Testcontainers;
-import org.testcontainers.postgresql.PostgreSQLContainer;
+import org.springframework.context.annotation.Import;
 
 /**
  * アプリケーションコンテキストが起動し、実 PostgreSQL に対して Flyway・Doma の 自動構成まで含めて配線が成立することを確認する。
@@ -15,11 +12,8 @@ import org.testcontainers.postgresql.PostgreSQLContainer;
  * Docker）。
  */
 @SpringBootTest
-@Testcontainers
+@Import(TestcontainersConfiguration.class)
 class ServerHubApplicationTests {
-
-  @Container @ServiceConnection
-  static final PostgreSQLContainer POSTGRES = new PostgreSQLContainer("postgres:16-alpine");
 
   @Test
   @DisplayName("アプリケーションコンテキストが実 DB に対して起動できる")
